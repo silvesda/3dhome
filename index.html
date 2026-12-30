@@ -6,6 +6,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
+<meta data-app name="apple-mobile-web-app-capable" content="yes">
+<meta data-app name="mobile-web-app-capable" content="yes">
+<meta data-app name="apple-mobile-web-app-status-bar-style" content="default">
+<meta data-app name="apple-mobile-web-app-title" content="3D Home">
+<link data-app rel="apple-touch-icon" href="apple-touch-icon.png">
+<link data-app rel="manifest" href="manifest.webmanifest">
 <style>
 :root{color-scheme:light;--bg:#b9cdd6;--ink:#1a1511;--dim:#4a4038;--karte:#fbf8f3;--line:#8d8278;--on:#9a4f12;--onink:#fff;--bad:#8a1f06}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#2b2420;--ink:#fffaf2;--dim:#d9ccbd;--karte:#3a312b;--line:#93867a;--on:#e9a45c;--onink:#24180d;--bad:#ffc4b3}}
@@ -58,7 +64,7 @@ async function oeffnen(k){const iv=b64(D.iv),ct=b64(D.ct),m=new Uint8Array(iv.le
 function zeigen(html){
  const ab='<button id="abmelden">Abmelden</button><style>#anz #abmelden{border-top:1px solid var(--line);border-radius:0 0 7px 7px}#anz #abmelden::before{display:none}</style>';
  const js='<script>document.getElementById("abmelden").onclick=()=>{for(const l of[sessionStorage,localStorage])l.removeItem("'+KEY+'");location.reload()}<\/script>';
- html=html.replace('Kleinkram</button>',x=>x+ab).replace('</footer>',x=>x+js).replace('<head>',x=>x+'<meta name="robots" content="noindex,nofollow">');
+ html=html.replace('Kleinkram</button>',x=>x+ab).replace('</footer>',x=>x+js).replace('<head>',x=>x+'<meta name="robots" content="noindex,nofollow">'+[...document.querySelectorAll('[data-app]')].map(e=>e.outerHTML).join(''));
  document.open();document.write(html);document.close()}
 $('z').onclick=()=>{const an=$('p').type==='password';$('p').type=an?'text':'password';$('z').textContent=an?'Verbergen':'Zeigen';$('z').setAttribute('aria-pressed',an);$('z').setAttribute('aria-label',an?'Passwort verbergen':'Passwort zeigen');$('p').focus()};
 $('f').onsubmit=async e=>{e.preventDefault();if($('auf').disabled)return;$('auf').disabled=true;sagen('Wird geprüft …');
